@@ -1,6 +1,28 @@
-# ZenKanban
+# Zen Kanban - Tablero de Productividad Reactivo con Angular Signals
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.12.
+
+# Badge / Enlace de la Demo
+
+[Ver Demo en Vivo 🚀](https://zen-kanban-chi.vercel.app/).
+
+# Puntos Clave del Backend/Arquitectura
+
+Angular Signals: Gestión del estado inmutable y reactividad sin sobrecarga de memoria.
+
+Angular CDK Drag and Drop: Experiencia nativa, interactiva y fluida al arrastrar elementos entre columnas.
+
+Modularización: Separación limpia de responsabilidades usando Componentes Independientes (Stand-alone) y un Servicio de Estado centralizado (KanbanService).
+
+Persistencia Local: Sincronización automática de datos en LocalStorage mediante effect().
+
+Animaciones Fluídas: Transiciones de reordenamiento aceleradas por GPU y animaciones de entrada (@angular/animations) inspiradas en la filosofía zen.
+
+# Instrucciones de Instalación
+
+git clone <url-del-repo>
+npm install
+ng serve
 
 ## Development server
 
