@@ -1,0 +1,56 @@
+/* 1. ESTADO BASE: Transición para las tarjetas de tareas */
+:host {
+  display: block; /* Asegura que el contenedor de la tarjeta ocupe el ancho */
+}
+
+.task-card {
+  background: white;
+  border: 1px solid #f0ede6;
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.01);
+  cursor: grab;
+  position: relative; /* Para el posicionamiento del CDK */
+  
+  /* --- LA MAGIA ESTÁ AQUÍ --- */
+  /* Definimos la transición base para transformaciones y sombras */
+  /* Usamos 'cubic-bezier' para un movimiento más natural/zen */
+  transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1),
+              box-shadow 300ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* 2. ESTADO ACTIVE (Al hacer clic inicial/arrastrar) */
+.task-card:active {
+  cursor: grabbing;
+}
+
+/* 3. CLASE DEL CDK: Al animar después de soltar */
+/* Esta clase se aplica automáticamente cuando soltamos el elemento y se desliza a su nueva posición */
+.cdk-drag-animating {
+  transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* 4. CLASE DEL CDK: Al mover la lista durante el arrastre */
+/* Esta clase se aplica a las tarjetas que están quietas PERO se mueven para abrir hueco a la tarjeta que arrastramos */
+.cdk-drop-list-dragging .task-card:not(.cdk-drag-placeholder) {
+  transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* 5. CLASE DEL CDK: Vista previa (La tarjeta fantasma que sigues con el ratón) */
+.cdk-drag-preview {
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
+  border-radius: 8px;
+  background: white;
+  opacity: 0.9;
+  
+  /* Asegura que la vista previa esté por encima de todo */
+  z-index: 1000;
+}
+
+/* 6. CLASE DEL CDK: Marcador de posición (El hueco vacío donde caerá) */
+.cdk-drag-placeholder {
+  opacity: 0.2; /* Lo hacemos translúcido */
+  border: 2px dashed #8fa89b; /* O borde dashed sutil */
+  background: transparent !important;
+  box-shadow: none !important;
+}
